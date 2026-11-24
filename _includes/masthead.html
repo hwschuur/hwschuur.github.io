@@ -11,8 +11,9 @@
             </button>
             <ul id="navigation-links" class="site-navigation__links">
               {%- for link in site.data.navigation.main -%}
+                {%- assign current_path = page.url | remove: 'index.html' -%}
                 <li class="masthead__menu-item">
-                  <a href="{{ link.url | relative_url }}"{% if link.description %} title="{{ link.description }}"{% endif %}><span>{{ link.title }}</span></a>
+                  <a href="{{ link.url | relative_url }}"{% if current_path == link.url %} aria-current="page"{% elsif link.url == '/' %}{% if page.date or page.layout == 'home' %} aria-current="location"{% endif %}{% endif %}{% if link.description %} title="{{ link.description }}"{% endif %}><span>{{ link.title }}</span></a>
                 </li>{%- endfor -%}
               </ul>
             {% if site.search == true %}

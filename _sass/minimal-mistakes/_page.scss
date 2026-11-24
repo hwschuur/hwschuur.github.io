@@ -79,8 +79,11 @@ body {
 }
 
 .page__title {
-  margin-top: 25px;
+  margin: 25px 0 0.5em;
+  font-family: $header-font-family;
+  font-size: $h-size-1;
   line-height: 1;
+  white-space: normal;
 
   a {
     color: $text-color;
@@ -90,6 +93,24 @@ body {
   & + .page__meta {
     margin-top: -0.5em;
   }
+}
+
+.post-detail .page__title,
+.layout--home .page__content .archive__item-title {
+  margin: 25px 0 0.5em;
+  font-family: $header-font-family;
+  font-size: 1.125rem;
+  line-height: 1;
+
+  @include breakpoint($x-large) {
+    white-space: nowrap;
+  }
+}
+
+.post-detail .page__content,
+.layout--home .archive__item-excerpt {
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 .page__lead {
@@ -127,9 +148,11 @@ body {
   }*/
 
   a.externallink {
-    margin-left: 5px;
+    margin-left: 0.35em;
     text-decoration: none;
-    display:inline;
+    display: inline-flex;
+    vertical-align: baseline;
+
   }
 
   a.excerptlink, a.excerptlink:hover {
@@ -324,6 +347,28 @@ body {
   a {
     color: inherit;
   }
+}
+
+.post-icon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+.externallink .post-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.page__meta-ai {
+  display: inline;
+  margin-inline-start: 0.3em;
+}
+
+.page__meta-ai:first-child {
+  margin-inline-start: 0;
 }
 
 .page__meta-title {

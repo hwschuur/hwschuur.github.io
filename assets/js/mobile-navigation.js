@@ -6,13 +6,6 @@
   var backdrop = document.querySelector('.navigation-backdrop');
   var mobile = window.matchMedia('(max-width: 767px)');
 
-  // The masthead is cached by Jekyll, so resolve the current page at runtime.
-  var path = window.location.pathname.replace(/\/$/, '') || '/';
-  links.querySelectorAll('a').forEach(function (link) {
-    var target = new URL(link.href).pathname.replace(/\/$/, '') || '/';
-    if (path === target) link.setAttribute('aria-current', 'page');
-  });
-
   function setOpen(open, restoreFocus) {
     navigation.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));

@@ -66,6 +66,12 @@ tags:
 | `toc_sticky` | Sticky TOC sidebar | false |
 | `last_modified_at` | Last update date | none |
 | `published` | Publish status | true |
+| `ai_assisted` | Show a sparkle icon with “Written with AI assistance” as a tooltip on the post detail page | false |
+
+Set `ai_assisted: true` when AI helped write a post. This is independent of the
+`ai` topic tag, so posts about AI do not automatically receive the disclosure.
+Use `published: false` to keep a prepared post unpublished; preview it locally
+with `bundle exec jekyll serve --unpublished`.
 
 ## Post Types
 

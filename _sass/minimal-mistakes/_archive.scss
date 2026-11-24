@@ -144,6 +144,11 @@
   text-decoration: none;
 }
 
+.layout--home .page__content .archive__item-title + .page__meta {
+  margin: -0.5em 0 1.3em;
+  font-size: 0.6rem;
+}
+
 /*
    Grid view
    ========================================================================== */

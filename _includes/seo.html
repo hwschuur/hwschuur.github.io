@@ -72,7 +72,7 @@
     <link rel="canonical" href="{{ canonical_url }}">{% if paginator.previous_page %}
     <link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}{% if paginator.next_page %}
     <link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link href="https://github.com/hwschuur" rel="me">
     <link href="https://mastodon.social/@hwschuur" rel="me">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">

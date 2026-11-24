@@ -1,6 +1,8 @@
 .site-navigation {
   --navigation-bg: #{$background-color};
   --navigation-text: #{$masthead-link-color};
+  --navigation-active: #{mix(#000, $masthead-link-color, 70%)};
+  --navigation-inactive: #{mix(#fff, $masthead-link-color, 30%)};
   display: flex;
   align-items: center;
   min-height: $nav-height;
@@ -22,6 +24,9 @@
       text-decoration: underline;
       text-decoration-thickness: 2px;
       text-underline-offset: 0.22em;
+    }
+    a[aria-current="page"] span {
+      text-decoration-thickness: 4px;
     }
   }
   &__toggle {
@@ -72,6 +77,8 @@
 html[data-theme="dark"] .site-navigation {
   --navigation-bg: #{$dm-bg};
   --navigation-text: #{$dm-text};
+  --navigation-active: #{mix(#000, $dm-text, 15%)};
+  --navigation-inactive: #{$dm-text};
 }
 @media (max-width: 767px) {
   .masthead { background: $background-color; }
@@ -118,6 +125,61 @@ html[data-theme="dark"] .site-navigation {
       animation: navigation-reveal 180ms ease both;
     }
     &:not(.is-enhanced) { flex-wrap: wrap; }
+  }
+}
+// Preserve the original desktop navigation alongside the mobile menu.
+@media (min-width: 768px) {
+  .site-navigation {
+    position: relative;
+    gap: 0;
+    background: var(--navigation-bg);
+
+    a {
+      display: block;
+      margin: 0 1rem;
+      transition: none;
+    }
+
+    a.site-title { margin-left: 0; }
+    a.site-logo { margin-left: 0; margin-right: 0.5rem; }
+
+    &__links {
+      flex: 1;
+      justify-content: flex-end;
+      gap: 0;
+      overflow: hidden;
+
+      li { flex: none; }
+
+      a {
+        position: relative;
+
+        @at-root .site-navigation .site-navigation__links a {
+          color: var(--navigation-inactive);
+
+          &[aria-current],
+          &:hover,
+          &:focus-visible { color: var(--navigation-active); }
+        }
+
+        &:focus-visible span,
+        &[aria-current="page"] span { text-decoration: none; }
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          height: 4px;
+          width: 100%;
+          background: $primary-color;
+          transition: $global-transition;
+          transform: scaleX(0) translate3d(0, 0, 0);
+        }
+
+        &:hover::before { transform: scaleX(1); }
+      }
+    }
   }
 }
 @keyframes navigation-reveal {
