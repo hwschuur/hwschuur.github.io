@@ -89,8 +89,7 @@
 
       &.current,
       &.current.disabled {
-        color: #fff;
-        background: $primary-color;
+        color: $primary-color;
       }
 
       &.disabled {
@@ -592,10 +591,6 @@ nav.pagination li a:hover {
     a {
       padding-inline: 0;
       border-color: transparent;
-
-      &.current {
-        clip-path: circle(15px at center);
-      }
     }
   }
 }

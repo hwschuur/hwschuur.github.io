@@ -9,8 +9,11 @@
       <a aria-label="Previous page" {% if paginator.previous_page %}href="{{ paginator.previous_page_path | relative_url }}"{% else %}class="disabled" aria-disabled="true"{% endif %}>{% include posts/icon.html type="arrow-left" %}</a>
     </li>
 
-    {% comment %} Show all page links {% endcomment %}
-    {% for index in (1..paginator.total_pages) %}
+    {% comment %} Center the current page in a window of up to five links. {% endcomment %}
+    {% assign last_start = paginator.total_pages | minus: 4 | at_least: 1 %}
+    {% assign window_start = paginator.page | minus: 2 | at_least: 1 | at_most: last_start %}
+    {% assign window_end = window_start | plus: 4 | at_most: paginator.total_pages %}
+    {% for index in (window_start..window_end) %}
       {% if index == paginator.page %}
         <li><a href="#" class="disabled current">{{ index }}</a></li>
       {% elsif index == 1 %}

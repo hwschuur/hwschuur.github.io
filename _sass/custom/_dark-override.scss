@@ -129,9 +129,16 @@ html[data-theme="dark"] {
     &:hover {
       color: $dm-link-hover;
     }
+  }
+
+  .pagination li a {
+    border-color: transparent;
+
+    &:not(:hover) {
+      color: mix($dm-text, $dm-bg, 65%);
+    }
 
     &.current {
-      background: $dm-primary;
       color: #fff;
     }
   }
