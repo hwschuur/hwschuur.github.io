@@ -5,4 +5,10 @@
     <a href="/assets/cv-hwschuur.pdf">{% include contact/icon.html type="resume" %}<span>Résumé</span></a>
   </p>
 </div>
-<p class="contact-endmark" aria-hidden="true">✽</p>
+<p class="contact-endmark" aria-hidden="true">
+  <svg width="0.68em" height="1em" viewBox="0 0 68 100" fill="currentColor" style="display: inline-block; vertical-align: top">
+    {% for petal in (0..5) %}
+      <path transform="rotate({{ petal | times: 60 }} 34 52)" d="M33 53C34 39 23 22 34 16C45 22 34 39 35 53Z"/>
+    {% endfor %}
+  </svg>
+</p>
